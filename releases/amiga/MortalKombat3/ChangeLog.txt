@@ -7,8 +7,6 @@ v1.0
 - From the disc in a drive Install-MK3 can also read the music tracks (uncompressed WAV or IMA4), so the disc is not needed while playing; or the music plays from the disc as CD audio
 - CD audio through cdplayer.library (e.g. uaescsi.device in WinUAE): the music track is no longer restarted after about 2 seconds
 - F10 quits the game at once, like Esc
-- ECS 6 planes (Extra Half-Brite): new palette with base colours chosen for EHB, more shades (Konfig, Video tab: EHB palette New / Old)
-- 200 lines: fights are cropped so that the feet stay whole; optional hud_offscreen=1 in MK3.ini hides the life bars above the picture and is a little faster
 - After a successful install Install-MK3 removes itself and mk3-extract from the drawer
 - The game finds its data when started from any directory
 - MK2 extras are optional: without the mk2 drawer the MK2 arenas are not offered in the arena select, without arcade/21.img and arcade/41.img MK2 Jax and Classic Sub-Zero are not offered
