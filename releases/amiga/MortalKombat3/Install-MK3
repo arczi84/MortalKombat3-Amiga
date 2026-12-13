@@ -1,0 +1,136 @@
+; Install-MK3: reads the game's data for Mortal Kombat 3 for the Amiga from your own
+; Mortal Kombat 3 PC CD (USA, Windows 95): a CD image (.cue, read as it is, music included),
+; the disc in a drive, or a folder with the disc's files.  The data goes into this drawer,
+; beside the program.  Nothing of the game is in this archive.
+; For Installer 43/44 (OS 3.1.4, 3.2, 3.9) or InstallerNG; double-click the icon.
+
+(set #app "Mortal Kombat 3")
+(set #home (expandpath ""))
+(set @default-dest #home)
+
+; mk3-extract runs from a small script with its own big stack: started directly by the
+; Installer it gets the Installer's small stack.
+(procedure P_Extract #what
+    (
+        (textfile
+            (dest "T:mk3-extract.script")
+            (append "Stack 200000\n")
+            (append (cat "\"" (tackon #home "mk3-extract") "\" " #what " \"" #home "\" >\"" (tackon #home "mk3-extract.log") "\"\n")))
+        (set #rc (execute "T:mk3-extract.script"))
+        (delete "T:mk3-extract.script" (optional "force"))
+        #rc
+    ))
+
+(welcome "Welcome: this reads the game's data for Mortal Kombat 3 from your own PC CD.")
+
+(if (not (exists "mk3-extract"))
+    (abort "Please start Install-MK3 from the game's drawer: mk3-extract is not beside it."))
+(if (not (exists "MortalKombat3"))
+    (abort "Please start Install-MK3 from the game's drawer: the program MortalKombat3 is not beside it."))
+
+(message
+    "Mortal Kombat 3 reads its graphics, sounds and tables from the Mortal Kombat 3 PC CD "
+    "(Midway / GT Interactive, USA, for Windows 95).\n\n"
+    "- From a CD image (.cue with its .bin files) everything is read, the music included: "
+    "about 420 MB, or about 110 MB with the music compressed (IMA4).\n"
+    "- From the disc in a drive (or a folder with its files) about 65 MB are copied, and the music "
+    "is either played from the disc (CD audio on in Konfig) or read now as WAV, as from an image.\n\n"
+    "The data goes into " #home ".")
+
+(set #have_data (exists "MK3W.EXE"))
+(set #source
+    (askchoice
+        (prompt (cat "Where should the game's data come from?"
+                     (if #have_data " (The data installed before can stay as it is.)" "")))
+        (help "An image file is read as it is: nothing is mounted. Choose the .cue: its data track and its music tracks are read. The disc: the CD in a drive (its volume, e.g. MK3: or CD0:) or a folder with the disc's drawers (ATTRACT, BKGDS, ... SNDDATA, VS) and MK3W.EXE.")
+        (choices
+            "A CD image (.cue with its .bin files)"
+            "The disc in a drive, or a folder with its files"
+            (if #have_data "Keep the data installed before" "Nothing now"))
+        (default (if #have_data 2 0))))
+
+(if (= #source 0)
+    (
+        (set #music
+            (askchoice
+                (prompt "How should the music be stored?")
+                (help "Uncompressed: the CD audio as it is, the best sound, about 420 MB in all. IMA4: IMA ADPCM at 22050 Hz (the rate Paula plays the music at), about 8 times smaller (about 110 MB in all), with a little less sound quality; the game decodes it while it plays.")
+                (choices
+                    "Uncompressed WAV (about 420 MB in all)"
+                    "IMA4 compressed WAV (about 110 MB in all)")
+                (default 0)))
+        (set #need (if (= #music 1) 120000000 440000000))
+        (set #size (if (= #music 1) "110" "420"))
+        (set #free (getdiskspace #home))
+        (if (and (>= #free 0) (< #free #need))
+            (if (not (askbool
+                    (prompt (cat "There are only " (/ #free 1048576) " MB free here; the data with the music takes about " #size " MB. Continue anyway?"))
+                    (help "With too little space the copy stops part way.")
+                    (default 0)))
+                (abort "Nothing was installed.")))
+        (set #image
+            (askdir
+                (prompt "Choose the drawer with the CD image (its .cue and .bin files).")
+                (help "The drawer that holds the .cue and the .bin files of the Mortal Kombat 3 PC CD image; mk3-extract finds the .cue in it. Only one .cue may be in that drawer.")
+                (default (if (exists "MK3CD:" (noreq)) "MK3CD:" "SYS:"))))
+        (working (cat "Reading the game's data and music from the image (about " #size " MB): this takes some minutes"))
+        (if (<> 0 (P_Extract (cat "\"" #image "\"" (if (= #music 1) " IMA4" ""))))
+            (abort (cat "mk3-extract could not read this image: is it the Mortal Kombat 3 PC CD (USA, Windows 95), and is there space enough? What it said is in " (tackon #home "mk3-extract.log") ".")))
+        (set #have_data 1)
+    ))
+
+(if (= #source 1)
+    (
+        (set #src
+            (askdir
+                (prompt "Where is the disc? Choose its root (or the folder) with MK3W.EXE and the drawers ATTRACT ... VS.")
+                (help "The PC CD in a drive shows as a volume (e.g. MK3: or CD0:).")
+                (default (if (exists "MK3:" (noreq)) "MK3:" "CD0:"))))
+        (if (not (exists (tackon #src "MK3W.EXE")))
+            (abort (cat "There is no MK3W.EXE in " #src ". Choose the root of the Mortal Kombat 3 PC CD.")))
+        (set #music
+            (askchoice
+                (prompt "Where should the music come from?")
+                (help "CD audio: the game plays the music tracks from the disc, which stays in the drive while you play (CD audio on in Konfig). WAV: the music tracks are read from the disc now (the drive must be able to read audio tracks) and the game plays them with Paula or AHI, no disc needed: uncompressed about 420 MB in all, IMA4 (IMA ADPCM at 22050 Hz) about 110 MB in all.")
+                (choices
+                    "CD audio from the disc in the drive (about 65 MB)"
+                    "Uncompressed WAV (about 420 MB in all)"
+                    "IMA4 compressed WAV (about 110 MB in all)")
+                (default 0)))
+        (if (> #music 0)
+            (
+                (set #need (if (= #music 2) 120000000 440000000))
+                (set #free (getdiskspace #home))
+                (if (and (>= #free 0) (< #free #need))
+                    (if (not (askbool
+                            (prompt (cat "There are only " (/ #free 1048576) " MB free here; the data with the music takes about " (if (= #music 2) "110" "420") " MB. Continue anyway?"))
+                            (help "With too little space the copy stops part way.")
+                            (default 0)))
+                        (abort "Nothing was installed.")))))
+        (working (if (= #music 0) "Copying the game's data from the disc (about 65 MB)"
+                     "Copying the game's data and reading the music from the disc: this takes some minutes"))
+        (if (<> 0 (P_Extract (cat "\"" #src "\"" (if (= #music 1) " WAV" (if (= #music 2) " IMA4" "")))))
+            (abort (cat "mk3-extract could not read the disc: is it the Mortal Kombat 3 PC CD (USA, Windows 95), and is there space enough? What it said is in " (tackon #home "mk3-extract.log") ".")))
+        (set #have_data 1)
+        (if (= #music 0)
+            (message "The music: turn CD audio on in Konfig and leave the disc in the drive while you play."))
+    ))
+
+(if (not #have_data)
+    (message
+        "Later: run Install-MK3 again, or in a Shell in this drawer:\n\n"
+        "  mk3-extract Work:MK3.cue \"\"\n\n"
+        "(or the disc's volume instead of the .cue)."))
+
+; The data is in place: the installer and its helper are not needed in the game's drawer.
+(if (and #have_data (< #source 2))
+    (
+        (delete (tackon #home "mk3-extract") (optional "force"))
+        (delete (tackon #home "mk3-extract.log") (optional "force"))
+        (delete (tackon #home "Install-MK3.info") (optional "force"))
+        (delete (tackon #home "Install-MK3") (optional "force"))
+    ))
+
+(exit (cat "Mortal Kombat 3 is ready in " #home ". Double-click MortalKombat3 to play; "
+           "the settings are in Konfig. F10 quits at once.")
+      (quiet))

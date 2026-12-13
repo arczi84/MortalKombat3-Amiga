@@ -1,0 +1,264 @@
+Mortal Kombat 3 Amiga ChangeLog
+
+2026-12-07
+v1.0
+- The program carries no game data any more: Install-MK3 reads it from your own Mortal Kombat 3 PC CD (USA, Windows 95), from a CD image (.cue with its .bin files) or from the disc in a drive. See doc/Install.txt
+- Music from a CD image: uncompressed WAV (about 420 MB in all) or IMA4 compressed WAV (about 110 MB in all), chosen in Install-MK3; the game decodes IMA4 while it plays
+- From the disc in a drive Install-MK3 can also read the music tracks (uncompressed WAV or IMA4), so the disc is not needed while playing; or the music plays from the disc as CD audio
+- CD audio through cdplayer.library (e.g. uaescsi.device in WinUAE): the music track is no longer restarted after about 2 seconds
+- F10 quits the game at once, like Esc
+- ECS 6 planes (Extra Half-Brite): new palette with base colours chosen for EHB, more shades (Konfig, Video tab: EHB palette New / Old)
+- 200 lines: fights are cropped so that the feet stay whole; optional hud_offscreen=1 in MK3.ini hides the life bars above the picture and is a little faster
+- After a successful install Install-MK3 removes itself and mk3-extract from the drawer
+- The game finds its data when started from any directory
+- MK2 extras are optional: without the mk2 drawer the MK2 arenas are not offered in the arena select, without arcade/21.img and arcade/41.img MK2 Jax and Classic Sub-Zero are not offered
+- Jax on the select screen: his figure on the left is shown again (stance and victory pose), with steady feet
+- MK3.ini: sound on by default
+
+2026-11-30
+v0.25.3
+- Konfig in English: the HAM6/HAM8 lists (Off, from 8 bit, from 16 bit), the Frameskip list (Off, Fixed 1-5) and three error messages were still in Polish
+
+2026-11-29
+v0.25.2
+- RTG full screen with 200 lines: the game keeps the 320x240 screen mode and centres the picture with black bars (the 320x200 mode showed narrow on P96); the switch between 240 and 200 lines no longer freezes P96 under Emu68
+- RTG: the game screen opens black and comes to the front only then; no grey frame or Workbench flash when the screen height changes
+- ECS HAM6: the select screen no longer shows through below a shorter picture in the ladder and in the fight
+- HAM6 "from 16 bit": the encoder is about 40% faster, same picture
+- Ladder in 16 bit, HAM6 and HAM8: auto frameskip works there too, so the ladder no longer runs in slow motion (~18 FPS)
+- Konfig, Gameplay tab: new "No screen blanker" option (keep_screen_awake=1, off by default): while the game runs it moves the mouse by 1 pixel and back every 30 seconds, so screen blankers (e.g. on AmigaOS 4) do not switch the screen off during joystick play
+- Konfig: Last FPS after Bench! no longer stays at "--" when the Amiga clock is wrong or not set
+
+2026-11-26
+v0.25.1
+- RTG 16/32 bit: no more freeze after the ladder when MK3.ini has 200 lines (the screen was reopened while its bitmap was still locked)
+- MK3.ini: 240 lines by default
+
+2026-11-25
+v0.25 update
+- ECS/OCS: new HAM6 renderer (Konfig, Video tab, HAM6): 4096 colours from 16 base colours. "from 8 bit" encodes the normal 256-colour frame, "from 16 bit" lets the game draw in 16 bit like on RTG and encodes that (more CPU). Double buffered, so a change of the base colours never shows a wrong-colour frame
+- AGA: new HAM8 renderer (Konfig, Video tab, HAM8), the same two choices with 64 base colours; Dual PF is off with it
+- Ladder: much faster when the towers scroll down (frame cache: unchanged frames are reused, only the changed part is redrawn, the vortex is kept drawn while the towers move); WinUAE 040 Dual PF: about 27 ms a frame instead of 40-46 ms
+- Uppercut into the upper arena: the first tune keeps playing; loading the second tune paused the game for about a second
+- Nightwolf on the select screen: the victory pose has the flaming hatchet again, as after a won round
+- CD audio: stops when the game ends; CDTV needs cdtv.device (Konfig: CD device)
+- Auto frameskip (max 3) is the default; Konfig has a frameskip list like SF3: Auto (max 3), Auto (max 1), Auto (max 6), off, fixed 1-5
+- FPS counter is off by default
+- Presets FULL, High, Medium, Low all use auto frameskip; Low also sets 200 lines, locked vertical scroll and opaque health bars
+- Konfig: new icon
+
+2026-11-21
+v0.25
+- AGA: new fight renderers next to C2P, picked in Konfig (Video tab, Renderer): Planar (8 bitplanes drawn by the blitter, most colours), Dual PF (two playfields, fastest scrolling) and Auto (the better of the two per arena). Arenas without packs stay on C2P. The arena packs come in the new planar folder; in a WinUAE 040 test Bank runs about 49 FPS in Planar against 34 in C2P
+- Auto frameskip (frameskip=-1, Konfig: Auto): a frame is left out only when it is already a whole frame late, at most 3 in a row; frame pacing now sleeps on timer.device
+- Frameskip only while the camera scrolls (frameskip_at_scroll_only=1, Konfig: Scroll-only FS): full frame rate while the camera stands still
+- Bank: the background cache no longer switches itself off after the first scroll, about 12% more FPS in C2P (WinUAE 040: 28.8 -> 32.4 at frameskip 0)
+- Konfig stays open while the game runs (Fight! and Bench!); Last FPS updates when you click back into Konfig after a Bench! run
+- Konfig greys out what cannot work with the chosen mode: the renderer outside AGA, ECS/OCS with Planar/Dual PF/Auto, Rooftop 8-plane outside Planar, perceptual palette outside ECS/OCS, native zoom on RTG, RTG scale on AGA/ECS/OCS, Scroll-only FS without frameskip
+- Konfig: Presets tab with ready performance settings (Presets folder)
+- FPS log: drawn FPS and game speed (logic steps per second) next to the average
+- built with GCC 16.2 rc23 and LTO
+
+2026-11-04
+v0.24
+- AGA/RTG 8-bit: Sheeva's and Motaro's green blood shows in the right colours
+- ECS/OCS: fixed a freeze on PiStorm/Emu68 right after the first frame: the cache flush on the screen bitplanes is gone (ecs_cache_flush is now a test-only [debug] key, off by default; the old [graphics] line is ignored)
+- Konfig: new Debug tab: Debug writes a log to debug_logs (for bug reports); UDP log, UDP host and UDP port send every log line to a PC (udp_log/udp_host/udp_port under [debug])
+- The UDP log starts with the first line of the game, so a machine that hangs early can still be followed; receiver on the PC: PC/Receive-MK3Log.bat in this package, see PC/README.txt
+- The game creates the debug_logs folder next to the exe when it is missing
+- Konfig: the Performance tab is now called Opt (the Polish name did not fit)
+
+2026-11-03
+v0.23
+- RTG 1x: the frame is written straight into screen memory instead of a copy plus WritePixelArray (cgx_direct_1x=1, on by default), about 11% more FPS in a WinUAE 040 test
+- RTG 1x: cgx_direct_1x=2 (Konfig, RTG tab) uses MOVE16 on a 68040/68060; fastest on a Warp, but it can crash on some cards, so it is off by default
+- RTG 2x: the changed-parts update no longer reads video memory back (cgx_delta8_nordback, on by default)
+- Konfig: new RTG tab for these options
+
+2026-11-03
+v0.22
+- ECS/OCS: perceptual colour matching gives better colours, with rounding to the 12-bit palette (ecs_perceptual_palette=1, on by default, no FPS cost)
+- RTG: much faster 2x scale (cgx_fast_scale=1, on by default), 8-bit 2x also sends only changed parts to the card (cgx_delta8, on by default)
+- frameskip now always skips rendering of the skipped frames, the fast_frameskip option is gone
+- AGA and ECS delta are now on by default, also when the key is missing from MK3.ini
+- Rooftop: fire animation no longer draws over the near buildings, position adjusted, without the slowdown the first 0.22 build had; the floor is cached while the camera stands still. In a WinUAE 040 test at frameskip=0 Rooftop runs 38.5 FPS on AGA (b20 36.2) and 40.2 FPS on RTG 8-bit 1x (b20 37.3)
+- fixed memory left behind after each game exit on RTG and with Paula sound
+- Konfig: new Performance tab, Perceptual palette in the Video tab, description of the option under the pointer in the title bar; Game exe field with a file requester in the Test tab, an error when that file does not exist instead of starting mk3; saving is much faster (one write instead of one per option)
+- the FPS log is one short line that starts with the name of the exe (exe=...); the details go to the debug log with log=STATS
+- built with GCC 16 (slightly faster, smaller exe)
+- Rooftop: the floor no longer flickers while the camera scrolls at lower frame rates, and the black windows of the near buildings stay black in front of the fire, at the same speed
+
+2026-10-31
+v0.21
+- ECS/OCS: frames are compared before the colour remap (ecs_remap_delta=1), 31-36% more FPS in a WinUAE 040 test, on a CDTV with PiStorm ECS went from 46.6 to 60 FPS on average (NTSC limit)
+- fixed memory corruption, crash and Enforcer hits on game over and after the Shao Kahn defeat
+
+2026-10-31
+v0.20
+- AGA: Delta C2P, only changed screen areas are converted (aga_c2p_delta=1), about 15% more FPS (41 -> 47.6 in a WinUAE 040 test)
+
+2026-07-19
+v0.19.3
+- fixed DSI error on OS4 at game start
+
+2026-07-18
+v0.19.2
+- applied many optimisations from 8bit to 16bit mode
+
+2026-07-17
+v0.19
+- improved noticeably frameskip speed, enable fast frameskip in Konfig launcher tool
+- fixed fade between rounds (floor wasn't faded out) on 16 bit
+- fixed audio strutter in AHI backend
+
+2026-07-10
+v0.18
+- lower resolutions of 256x240 and 256x200, plus screen scaling to 75% and 50% for AGA/ECS and OCS
+- disable vertical screen scrolling during jumps
+- disable horizontal screen scrolling for slower CPUs
+- shrink fighter sprites to 75%, usable with above options
+  (special moves like, ice shot etc. might have wrong position atm)
+
+2026-06-20
+v0.17
+- Add Paula fixes for LCD loop playback, VS tune overlap and CDDA wav streaming clicks.
+- Fix ECS 200-line screen cleanup so uncovered screen areas are cleared correctly.
+- Add Noob Saibot's Dorfen arena (fast on slower CPUs).
+- Optimize opaque mapped blit used in Kombat Tomb arena.
+- Use faster Kalms c2p for AGA. You can compare with option c2p_variant= (1=new|0=old).
+- Added benchmark to Konfig tool (makes every fight identical for accurate comparison).
+- Added Sub-Zero Classic from MK2 arcade version.
+- Fixed fighter shadows in MK2 arenas. Pit 3 have shadows disabled so Pit 2 should also but can be enbled with pit2_fighter_shadows=1.
+- Fixed VS pose of some fighter being 2 pixels to high. Updating of arcade/vs/*.bin files required.
+- Added OCS support.
+
+2026-06-04
+v0.16.2
+- Fix bad floor palette on Kombat Tomb between Rounds.
+- Fix flying bats sprites in second round on Kombat Tomb.
+- Fight on arena set in Debug/Arena option if you start game from player select screen.
+- Scale GUI in Konfig also for System Font.
+- Use normal round flow for forced 2P fights.
+- Fix floor skew offset on stage init.
+- Fix Kombat Tomb fade background hiding.
+- Fix ECS ladder-to-fight palette transition.
+
+2026-06-02
+v0.16.1
+- Improve Konfig layout and debug flow controls.
+- Fix fighters and arenas demo randomization .
+- Use screen font metrics in Konfig defaults.
+
+2026-05-31
+v0.16
+- Add Paula audio backend as an option. AHI still works.
+- Add Konfig program for easy option setting.
+- Add ECS EHB screen support.
+- Fixed palette corruption between screens.
+- Added auto frameskip option enabled at given fps. Drop below 40 enables it by default.
+- Fixed the fight countdown timer, can still be disabled in Konfig.
+- Added higher quality CD Audio music rip as and option (CDDA.zip). Replaces original arcade/cdda music folder.  
+- Fixed Amiga CDDA track playback and added SFX volume control.
+- Fixed VS palette/fade stability and a big-endian Kano player-2 sprite/frame issue.
+- Fixed Tower cached-background layering so the front wall/statue stay in front of the floor.
+- Improved demo/forced fight handling and Amiga runtime defaults.
+- Fixed freeze on OS4 in player select screen.
+- Fixed in-fight palette regression after VS screen optimisation.
+- Fixed ladder palette after player 2 countdown. 
+- Added MK2 Pit II arena.
+- Added Jax from MK2.
+
+
+2026-05-14
+v0.15
+- Fixed fatality and animality issues on Amiga/big-endian builds, including crashes and broken effects across multiple character sequences.
+- Improved VS screen stability and performance with faster palette mapping, safer palette handling, hidden fade-ins, and extra VSPAL debug logging.
+- Optimized and stabilized the player-select screen with dirty rendering enabled by default, improved palette/cache handling, and safer PSEL state management.
+- Improved big-endian asset/frame pointer handling to prevent bad pointers and random fatality crashes.
+- Fixed game startup failures caused by low stack size.
+
+2026-04-26
+v0.14
+- Added synthetic MK2 Kombat Tomb arena support.
+- Improved Amiga ladder rendering, stability, and performance.
+- Optimized Amiga fight/background rendering and CGX handling.
+- Fixed Amiga player-select rendering issues.
+- Improved native Amiga input handling with optional CD32 fallback support.
+- Fixed music after blast stage transitions and AGA cleanup issues.
+- Added CGX bitmap locking, pad tester helper, logging options, and larger startup stack.
+- Hardened Amiga pointer validation to avoid bad-memory reads and Enforcer hits.
+- Added build-time controls for ASM blit/memcpy paths.
+
+2026-04-09
+v0.13
+- Added cache for background sprites, noticeable performance improvement. New options to handle this cache in mk3.ini.
+  Eg. enable_subway_cache_bkgd=1 enables cache for Subway arena, new_bkgd_subway_planes=0,3,4,5,6,7 enables planes for provided planes.
+  Don't add animated planes as performance will drop significantly.
+- Disable mouse input for player 2.
+- background_quality=1/2 Background quality reducing will auto enable during scroll to speed it up.
+- Added `frameskip_at_scroll_only=1`, which enables the configured `frameskip` value only while cache falls back during scroll.
+- Added optional assembly-accelerated cached background run replay via copy_runs_asm, with copy_runs_asm_threshold controlling the minimum 
+  run length that switches from the C copy path to mk3_memcpy_move16_68k.
+
+2026-04-07
+v0.12.5
+- Fix regression in background animations after fixing player 2 being invisible bug
+
+2026-04-06
+v0.12
+
+- Fixed Amiga m68k animation pointer and jump decoding, which could make fighters disappear, animate only partially, or freeze on the last frame.
+- Fixed 2-player player-select rendering, where some character previews could randomly show only shadows or disappear entirely.
+- Fixed AmigaOS 4 character/asset loading issues caused by overly strict high-address pointer guards during image validation.
+- Added CGX output scaling controls: `cgx_scale` now provides integer output scaling and windowed CGX mode shows the scale and output size in the title bar.
+- Improved 8-bit renderer with new ASM fast paths for common textured blits, including mapped `flip_h` rects and rect fast paths reused by `noflip` and `flip_v` cases.
+
+2026-03-30 
+v0.11
+
+- Fixed native Amiga fixed-timestep pacing on PSEL and Ladder screens to avoid 100% CPU usage and text flicker there.
+- Changed `fixed_timestep=1` so it now applies only during fights; PSEL and Ladder still force fixed-timestep automatically.
+- Added native Amiga runtime hotkeys: top-row `0` toggles fixed timestep, and top-row `-` / `+` adjust `fixed_hz`.
+- Added more native Amiga debug hotkeys: top-row `9` cycles `background_quality`, and `` ` `` restores all background planes and hides the plane HUD again.
+- Added optional Amiga HUD readouts for fixed timestep and plane toggles: `FT/HZ` and right-side `PL:` status can now be shown from debug options or revealed by hotkeys.
+- Amiga background plane toggles now save on exit to `disable_bkgd_plane0..7` in the INI files.
+- Background plane toggles on Amiga now affect fights only, so menu and other non-fight screens keep their normal backgrounds.
+- Added Amiga build metadata to the executable and the build date.
+- Improved the native Amiga renderer with better palette-present ordering, extra palette/map caching, fight background caching, and new optional 68060 fast paths.
+- Fixed Amiga player-select mugshot flashing so the white blink uses a proper full-size mugshot palette again, and the selected portrait now returns to the original blue-tinted picked palette.
+- Added Readme.txt with currently available hotkeys
+
+2026-03-28
+v0.10
+
+- Fixed CGX 320x200 mode to open a real 320x200 screen instead of cropping a 320x240 one.
+- Improved CGX low-colour mode selection: 15-bit fullscreen is now a real request, and the old 32-bit fullscreen fallback for low-colour modes was removed.
+- Fixed unnecessary 100% CPU usage caused by busy-waiting in the native frame limiter.
+- Fixed forced fixed-timestep handling on PSEL and Ladder screens.
+- Skipped the Amiga logo in CGX window mode to avoid the startup input lock there.
+- Fixed the 8-bit options menu text shadow on Amiga native.
+- Added an optional presented-FPS HUD counter (`show_present_fps=1` / `show_pfps=1`) for comparing loop FPS against actually shown frames.
+
+2026-03-23
+v0.9
+
+- Added Amiga native hotkeys on the top-row keys 1-8 to toggle background planes 1-8 during gameplay.
+- Improved Amiga native rawkey handling for hotkeys, so quick key taps are no longer missed as easily.
+- Improved PSEL performance on Amiga native, making the player-select screen faster.
+- Fixed a fight-palette regression on Amiga native.
+- Increased the maximum FPS limit to 60.
+- Added `cgx_lut8_shift_fix=1` as an optional workaround for CGX 8-bit screens shifted by 1 pixel on Warp RTG.
+- Fixed an Enforcer hit that could occur when Shang Tsung returned to his original form.
+
+2026-03-22
+v0.8
+
+- Improved performance on Amiga by reducing palette-selection overhead.
+- Fixed unnecessary rewriting of MK3.ini and MK3.local.ini on exit.
+- Fixed a CHIP RAM leak when leaving the game in AGA mode.
+- Added frame limitter,default is fps=53 in mk3.ini.
+- Updated default Amiga rendering settings and cleaned up the release MK3.ini.
+- Improved CGX windowed mode.
+- CGX 8-bit now respects fullscreen=0 instead of forcing fullscreen.
+- CGX windows/screens now use the title "mk3amiga".
+- Fixed missing player 1 rendering on some systems.

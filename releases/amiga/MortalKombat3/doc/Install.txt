@@ -1,0 +1,37 @@
+Mortal Kombat 3 for the Amiga 1.0 - installing the game data
+
+This package has only the program: MortalKombat3, Konfig, MK3.ini, the
+presets, Install-MK3 and mk3-extract. Nothing of the game is in it.
+The game reads its graphics, sounds and tables from your own
+Mortal Kombat 3 PC CD (Midway / GT Interactive, USA, for Windows 95).
+
+1. Double-click Install-MK3 in this drawer and choose where the data
+   comes from:
+   - a CD image (.cue with its .bin files): everything is read, the
+     music included, in a few minutes. The music is stored either
+     uncompressed (about 420 MB in all) or as IMA4 (IMA ADPCM at
+     22050 Hz, about 110 MB in all, a little less sound quality);
+   - the disc in a drive (or a folder with its files): about 65 MB are
+     copied, and you choose where the music comes from: played from the
+     disc (turn CD audio on in Konfig, Audio tab, and leave the disc in
+     the drive), or read from the disc now as uncompressed WAV or IMA4,
+     like from an image (the drive must be able to read audio tracks).
+   Without Installer, in a Shell in this drawer:
+     mk3-extract Work:MK3.cue ""
+   (add IMA4 at the end for the compressed music; from a drive add WAV
+   or IMA4 to read the music too)
+   (or the disc's volume, e.g. CD0:, instead of the .cue).
+   After a successful install Install-MK3 removes itself and
+   mk3-extract from the drawer; to install again, take them from
+   the archive.
+
+2. Start Konfig, pick a preset on the Presets tab (FULL, High, Medium
+   or Low) and press Fight!.
+
+Optional, not on the PC CD: mk2 (the MK2 arenas), arcade/21.img and
+arcade/41.img (MK2 Jax and Classic Sub-Zero) and planar (the AGA Planar
+and Dual PF renderers; without it the AGA renderer uses C2P).
+
+Requirements: 68040 or 68060 (or PiStorm/Emu68), AmigaOS 3.x or 4,
+RTG (CyberGraphX/Picasso96), AGA or ECS/OCS, about 450 MB of disk space
+with the music (about 140 MB with IMA4 music).
