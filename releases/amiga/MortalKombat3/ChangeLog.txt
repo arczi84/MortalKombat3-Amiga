@@ -1,5 +1,10 @@
 Mortal Kombat 3 Amiga ChangeLog
 
+2026-12-19
+v1.0 (update)
+- 68040/68060: faster drawing of the fighters (about 7-8% more FPS, measured in RTG and AGA)
+- 68040/68060: whole-frame copies use MOVE16, which does not fill the data cache on a real 68060
+
 2026-12-07
 v1.0
 - The program carries no game data any more: Install-MK3 reads it from your own Mortal Kombat 3 PC CD (USA, Windows 95), from a CD image (.cue with its .bin files) or from the disc in a drive. See doc/Install.txt
