@@ -17,7 +17,7 @@ with its .bin files) or the disc in a CD drive.
 
 ## Release
 
-`releases/amiga/MortalKombat3-1.0.zip`, and the same files unpacked in
+`releases/amiga/MortalKombat3-1.0.1.zip`, and the same files unpacked in
 `releases/amiga/MortalKombat3/`. How to install: `releases/amiga/MortalKombat3/ReadMe.txt` and
 `doc/Install.txt`. The release can also be installed and updated with
 [WARP HUB](https://github.com/cizar-szymon/Amiga_WarpHub).
