@@ -1,5 +1,10 @@
 Mortal Kombat 3 Amiga ChangeLog
 
+2026-12-28
+v1.0.2.1
+- Hotfix for PiStorm/Emu68: ECS/OCS in EHB and HAM7 no longer freezes at the start of a round ("FIGHT!")
+- Kabal's whirl spins again (one of its three pictures was skipped)
+
 2026-12-27
 v1.0.2
 - RTG 16 bit: new HD mode (Konfig, Video tab, CGX Scale: HD 2x): 640x480 with redrawn high-resolution fighters, arenas and lettering. It needs the HD packs (hd/MK3HD2.PAK and hd/MK2HD.PAK, about 110 MB, a separate download) and a fast Amiga with plenty of Fast RAM, e.g. a PiStorm

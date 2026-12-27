@@ -1,4 +1,4 @@
-Mortal Kombat 3 for the Amiga 1.0.2 - installing the game data
+Mortal Kombat 3 for the Amiga 1.0.2.1 - installing the game data
 
 This package has only the program: MortalKombat3, Konfig, MK3.ini, the
 presets, Install-MK3, mk3-extract, mk2-extract and mk3update. Nothing of the game is in it.

@@ -1,4 +1,4 @@
-Mortal Kombat 3 for the Amiga 1.0.2
+Mortal Kombat 3 for the Amiga 1.0.2.1
 
 What it is
   A port of Mortal Kombat 3 (Midway, 1995) for the Amiga, made from the
