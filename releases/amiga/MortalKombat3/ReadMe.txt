@@ -1,4 +1,4 @@
-Mortal Kombat 3 for the Amiga 1.0
+Mortal Kombat 3 for the Amiga 1.0.2
 
 What it is
   A port of Mortal Kombat 3 (Midway, 1995) for the Amiga, made from the
@@ -9,7 +9,7 @@ What it is
 
 Requirements
   - 68040 or 68060, or a PiStorm with Emu68
-  - AmigaOS 3.x or AmigaOS 4
+  - AmigaOS 3.x, AmigaOS 4 or MorphOS
   - RTG (CyberGraphX or Picasso96), AGA, or ECS/OCS
   - about 450 MB of disk space with the music, or about 140 MB with the
     music compressed (IMA4)
@@ -36,11 +36,21 @@ Playing
   2. F10 quits the game at once.
   All settings are kept in MK3.ini; Konfig changes them for you.
 
+Updates
+  Konfig's Update tab checks GitHub for a newer version and installs
+  it (mk3update). Your MK3.ini is kept.
+
 Optional extras (not on the PC CD)
-  mk2 (the MK2 arenas), arcade/21.img and arcade/41.img (MK2 Jax and
-  Classic Sub-Zero) and planar (the AGA Planar and Dual PF renderers).
-  Without them the MK2 arenas and costumes are not offered, and the AGA
-  renderer uses C2P.
+  - MK2 extras: the arenas Kombat Tomb, The Pit II and MK2 Portal,
+    Classic Sub-Zero and MK2 Jax. They are read from your own
+    Mortal Kombat II arcade ROM set (MAME mk2, rev L3.1, the file
+    mk2.zip): Install-MK3 asks for it, or use Konfig's Addons tab.
+  - HD packs (a separate download, about 110 MB): unpack them into this
+    drawer (hd/MK3HD2.PAK, hd/MK2HD.PAK) and pick CGX Scale: HD 2x on
+    Konfig's Video tab with RTG 16 bit. 640x480 with redrawn fighters
+    and arenas; for fast Amigas with plenty of Fast RAM (e.g. PiStorm).
+  - planar (the AGA Planar and Dual PF renderers): without it the AGA
+    renderer uses C2P.
 
 What changed: ChangeLog.txt
 Debug log to a Windows PC: PC/README.txt

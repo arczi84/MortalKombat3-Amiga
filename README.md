@@ -10,14 +10,15 @@ with its .bin files) or the disc in a CD drive.
 ## Requirements
 
 - 68040 or 68060, or a PiStorm with Emu68
-- AmigaOS 3.x or AmigaOS 4
+- AmigaOS 3.x, AmigaOS 4 or MorphOS
 - RTG (CyberGraphX or Picasso96), AGA, or ECS/OCS
 - about 450 MB of disk space with the music, or about 140 MB with the music compressed (IMA4)
 - the Mortal Kombat 3 PC CD
 
 ## Release
 
-`releases/amiga/MortalKombat3-1.0.1.zip`, and the same files unpacked in
+`releases/amiga/MortalKombat3-1.0.2.zip`, and the same files unpacked in
 `releases/amiga/MortalKombat3/`. How to install: `releases/amiga/MortalKombat3/ReadMe.txt` and
 `doc/Install.txt`. The release can also be installed and updated with
-[WARP HUB](https://github.com/cizar-szymon/Amiga_WarpHub).
+[WARP HUB](https://github.com/cizar-szymon/Amiga_WarpHub),
+or from Konfig's Update tab.

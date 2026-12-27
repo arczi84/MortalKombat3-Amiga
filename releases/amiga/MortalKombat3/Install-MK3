@@ -1,6 +1,7 @@
 ; Install-MK3: reads the game's data for Mortal Kombat 3 for the Amiga from your own
 ; Mortal Kombat 3 PC CD (USA, Windows 95): a CD image (.cue, read as it is, music included),
-; the disc in a drive, or a folder with the disc's files.  The data goes into this drawer,
+; the disc in a drive, or a folder with the disc's files; and, if you want them, the MK2 extras
+; from your own Mortal Kombat II arcade ROM set (MAME mk2, rev L3.1).  The data goes into this drawer,
 ; beside the program.  Nothing of the game is in this archive.
 ; For Installer 43/44 (OS 3.1.4, 3.2, 3.9) or InstallerNG; double-click the icon.
 
@@ -21,11 +22,22 @@
         #rc
     ))
 
+(procedure P_Mk2 #zip
+    (
+        (textfile
+            (dest "T:mk2-extract.script")
+            (append "Stack 200000\n")
+            (append (cat "\"" (tackon #home "mk2-extract") "\" \"" #zip "\" \"" #home "\" >\"" (tackon #home "mk2-extract.log") "\"\n")))
+        (set #rc (execute "T:mk2-extract.script"))
+        (delete "T:mk2-extract.script" (optional "force"))
+        #rc
+    ))
+
 (welcome "Welcome: this reads the game's data for Mortal Kombat 3 from your own PC CD.")
 
 (if (not (exists "mk3-extract"))
     (abort "Please start Install-MK3 from the game's drawer: mk3-extract is not beside it."))
-(if (not (exists "MortalKombat3"))
+(if (not (or (exists "MortalKombat3") (exists "Konfig")))
     (abort "Please start Install-MK3 from the game's drawer: the program MortalKombat3 is not beside it."))
 
 (message
@@ -121,6 +133,33 @@
         "Later: run Install-MK3 again, or in a Shell in this drawer:\n\n"
         "  mk3-extract Work:MK3.cue \"\"\n\n"
         "(or the disc's volume instead of the .cue)."))
+
+; The MK2 extras (arenas Kombat Tomb, Portal, The Pit II; Classic Sub-Zero, MK2 Jax) come
+; from the player's own Mortal Kombat II arcade ROM set, MAME "mk2" rev L3.1.
+; mk2-extract stays in the drawer: Konfig's Addons tab runs it too.
+(set #mk2 0)
+(if (exists "mk2-extract")
+    (
+        (set #mk2
+            (askbool
+                (prompt (cat "Also install the MK2 extras (the arenas Kombat Tomb, Portal and The Pit II, "
+                             "Classic Sub-Zero and MK2 Jax) from your own Mortal Kombat II arcade ROM set?"
+                             (if (exists "mk2/data/TOMB.BDD") " (They are installed already.)" "")))
+                (help "They are read from the MAME ROM set mk2 (Mortal Kombat II, rev L3.1): the file mk2.zip, or a drawer with its ROM files. About 2 MB are written into the drawers mk2 and arcade.")
+                (default (if (exists "mk2/data/TOMB.BDD") 0 1))))
+        (if #mk2
+            (
+                (set #zip
+                    (askfile
+                        (prompt "Choose mk2.zip (the MAME ROM set of Mortal Kombat II, rev L3.1).")
+                        (help "The .zip as MAME uses it. A drawer with the unpacked ROM files works too: then choose any file in it and its drawer is read.")
+                        (default "SYS:")))
+                (working "Reading the MK2 extras from the ROM set")
+                (if (<> 0 (P_Mk2 #zip))
+                    (if (<> 0 (P_Mk2 (pathonly #zip)))
+                        (message (cat "mk2-extract could not read the MK2 ROM set: it needs the MAME set mk2, rev L3.1. What it said is in " (tackon #home "mk2-extract.log") ". The game runs without the MK2 extras."))
+                        (set #mk2 2))
+                    (set #mk2 2))))))
 
 ; The data is in place: the installer and its helper are not needed in the game's drawer.
 (if (and #have_data (< #source 2))

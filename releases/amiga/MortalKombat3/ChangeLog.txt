@@ -1,5 +1,16 @@
 Mortal Kombat 3 Amiga ChangeLog
 
+2026-12-27
+v1.0.2
+- RTG 16 bit: new HD mode (Konfig, Video tab, CGX Scale: HD 2x): 640x480 with redrawn high-resolution fighters, arenas and lettering. It needs the HD packs (hd/MK3HD2.PAK and hd/MK2HD.PAK, about 110 MB, a separate download) and a fast Amiga with plenty of Fast RAM, e.g. a PiStorm
+- ECS/OCS: new HAM7 renderer (Konfig, Video tab, HAM6/7: HAM7)
+- ECS/OCS EHB: new palette (Konfig, Video tab, EHB palette: New, the default) and cached arena backgrounds; no more long stalls at the start of a round on PiStorm/Emu68
+- MK2 extras from your own Mortal Kombat II arcade ROM set (MAME mk2, rev L3.1): Install-MK3 asks for it, or use Konfig's new Addons tab. They give the arenas Kombat Tomb, The Pit II and the new MK2 Portal, Classic Sub-Zero and MK2 Jax
+- Konfig: new Update tab: checks GitHub for a newer version and updates the game (mk3update); MK3.ini is never changed
+- 200 lines: the HUD sits on its own black strip above the picture
+- MK2 arenas: no black background when a lot of memory is in use (palettes)
+- CD audio: quitting no longer hangs when the CD drive does not answer
+
 2026-12-20
 v1.0.1
 - 68040/68060: faster drawing of the fighters (about 7-8% more FPS, measured in RTG and AGA)
