@@ -22,3 +22,7 @@ with its .bin files) or the disc in a CD drive.
 `doc/Install.txt`. The release can also be installed and updated with
 [WARP HUB](https://github.com/cizar-szymon/Amiga_WarpHub),
 or from Konfig's Update tab.
+
+The optional HD packs (for CGX Scale: HD 2x with RTG 16 bit) are a separate download,
+`MortalKombat3-1.0.2-HD.zip` on the [1.0.2 release page](https://github.com/arczi84/MortalKombat3-Amiga/releases/tag/v1.0.2).
+Unpack them into the game's drawer (`hd/MK3HD2.PAK`, `hd/MK2HD.PAK`).
