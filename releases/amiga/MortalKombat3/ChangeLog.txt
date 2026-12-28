@@ -1,6 +1,14 @@
 Mortal Kombat 3 Amiga ChangeLog
 
 2026-12-28
+v1.0.4
+- New display OGLES2 (Konfig, Video tab, Display) for a PiStorm with ogles2.library 1.3 or newer: the GPU scales the picture to the 1920x1080 screen
+- OGLES2 shaders (Konfig, Shader): Bilinear, Sharp, Scanlines, Smooth edges, CRT and CRT curved, and every shader file in the glsl drawer. Your own single-pass RetroArch .glsl files can be put there too
+- OGLES2 picture shape (Konfig, GL aspect): 4:3, 4:3 sharp (whole-number scale), or 16:9, which is not stretched but shows more of the arena
+- OGLES2 also works with the HD 2x mode
+- Konfig: the EHB palette list is gone, ECS always uses the new palette
+
+2026-12-28
 v1.0.3
 - Install-MK3: choosing IMA4 music with a CD image, or WAV or IMA4 music with the disc, no longer stops with mk3-extract's usage text in the log
 - Install-MK3: image files and drawers with names longer than 30 characters can be chosen (its own file requester)

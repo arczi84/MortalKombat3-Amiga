@@ -1,4 +1,4 @@
-Mortal Kombat 3 for the Amiga 1.0.3
+Mortal Kombat 3 for the Amiga 1.0.4
 
 What it is
   A port of Mortal Kombat 3 (Midway, 1995) for the Amiga, made from the
@@ -10,7 +10,8 @@ What it is
 Requirements
   - 68040 or 68060, or a PiStorm with Emu68
   - AmigaOS 3.x, AmigaOS 4 or MorphOS
-  - RTG (CyberGraphX or Picasso96), AGA, or ECS/OCS
+  - RTG (CyberGraphX or Picasso96), AGA, or ECS/OCS; on a PiStorm also
+    OGLES2 (ogles2.library 1.3 or newer)
   - about 450 MB of disk space with the music, or about 140 MB with the
     music compressed (IMA4)
   - the Mortal Kombat 3 PC CD: a CD image (.cue with its .bin files) or
@@ -36,6 +37,14 @@ Playing
      double-click MortalKombat3 directly.
   2. F10 quits the game at once.
   All settings are kept in MK3.ini; Konfig changes them for you.
+
+OGLES2 (PiStorm)
+  Pick Display: OGLES2 on Konfig's Video tab. The GPU scales the picture
+  to 1920x1080. Shader chooses the filter (CRT, scanlines and others) and
+  also lists the files in the glsl drawer; more single-pass RetroArch
+  .glsl files can be copied there (their first start takes longer, the
+  Amiga compiles them). GL aspect: 4:3, 4:3 sharp, or 16:9, which shows
+  more of the arena; the game then runs MortalKombat3-wide by itself.
 
 Updates
   Konfig's Update tab checks GitHub for a newer version and installs
