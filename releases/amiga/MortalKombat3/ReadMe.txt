@@ -1,4 +1,4 @@
-Mortal Kombat 3 for the Amiga 1.0.2.1
+Mortal Kombat 3 for the Amiga 1.0.3
 
 What it is
   A port of Mortal Kombat 3 (Midway, 1995) for the Amiga, made from the
@@ -19,7 +19,8 @@ Requirements
 Installing
   1. Unpack this archive where the game should live, e.g. Games:
   2. Double-click Install-MK3 in the MortalKombat3 drawer and choose
-     where the data comes from:
+     where to install (in this drawer, or in another one, where the game
+     is copied) and where the data comes from:
      - a CD image: everything is read, the music included; you choose
        uncompressed music (best sound) or IMA4 (about 8 times smaller);
      - the disc in a drive: the data is copied; the music either plays

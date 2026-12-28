@@ -1,16 +1,19 @@
-Mortal Kombat 3 for the Amiga 1.0.2.1 - installing the game data
+Mortal Kombat 3 for the Amiga 1.0.3 - installing the game data
 
 This package has only the program: MortalKombat3, Konfig, MK3.ini, the
 presets, Install-MK3, mk3-extract, mk2-extract and mk3update. Nothing of the game is in it.
 The game reads its graphics, sounds and tables from your own
 Mortal Kombat 3 PC CD (Midway / GT Interactive, USA, for Windows 95).
 
-1. Double-click Install-MK3 in this drawer and choose where the data
-   comes from:
+1. Double-click Install-MK3 in this drawer. It asks where to install: in
+   this drawer, or in another one (a drawer MortalKombat3 is made there
+   and the game is copied into it; an MK3.ini already there is kept).
+   Then choose where the data comes from:
    - a CD image (.cue with its .bin files): everything is read, the
      music included, in a few minutes. The music is stored either
      uncompressed (about 420 MB in all) or as IMA4 (IMA ADPCM at
-     22050 Hz, about 110 MB in all, a little less sound quality);
+     22050 Hz, about 110 MB in all, a little less sound quality).
+     Pick the .cue, or its drawer, in the file requester;
    - the disc in a drive (or a folder with its files): about 65 MB are
      copied, and you choose where the music comes from: played from the
      disc (turn CD audio on in Konfig, Audio tab, and leave the disc in

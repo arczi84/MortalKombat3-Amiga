@@ -11,12 +11,13 @@
 
 ; mk3-extract runs from a small script with its own big stack: started directly by the
 ; Installer it gets the Installer's small stack.
-(procedure P_Extract #what
+; Arguments in the order mk3-extract wants them: SOURCE DRAWER [WAV|IMA4].
+(procedure P_Extract #src #mode
     (
         (textfile
             (dest "T:mk3-extract.script")
             (append "Stack 200000\n")
-            (append (cat "\"" (tackon #home "mk3-extract") "\" " #what " \"" #home "\" >\"" (tackon #home "mk3-extract.log") "\"\n")))
+            (append (cat "\"" (tackon #home "mk3-extract") "\" >\"" (tackon #home "mk3-extract.log") "\" \"" #src "\" \"" #home "\"" #mode "\n")))
         (set #rc (execute "T:mk3-extract.script"))
         (delete "T:mk3-extract.script" (optional "force"))
         #rc
@@ -35,10 +36,55 @@
 
 (welcome "Welcome: this reads the game's data for Mortal Kombat 3 from your own PC CD.")
 
+; Novice would take the default for every question: the image, 420 MB, nothing asked.
+(if (= @user-level 0) (user 1))
+
 (if (not (exists "mk3-extract"))
     (abort "Please start Install-MK3 from the game's drawer: mk3-extract is not beside it."))
-(if (not (or (exists "MortalKombat3") (exists "Konfig")))
+(if (not (or (= 1 (exists "MortalKombat3")) (= 1 (exists "Konfig"))))   ; 1: a file, 2: a drawer
     (abort "Please start Install-MK3 from the game's drawer: the program MortalKombat3 is not beside it."))
+
+; Where the game goes: here, or a copy of this drawer elsewhere.  mk3-extract asks for the
+; drawer (the Installer's requester cuts long names) and gives it back as the assign MK3DEST:.
+(set #where
+    (askchoice
+        (prompt "Where should Mortal Kombat 3 be installed?")
+        (help "Here: the data goes into this drawer, beside the program. Another drawer: you choose it, a drawer MortalKombat3 is made in it and the program is copied there first; an installation already there is updated and keeps its MK3.ini.")
+        (choices
+            "In this drawer, beside the program"
+            "In another drawer (the game is copied there)")
+        (default 0)))
+(if (= #where 1)
+    (
+        (working "Choose in the file requester where the drawer MortalKombat3 should go")
+        (textfile
+            (dest "T:mk3-extract.script")
+            (append "Stack 200000\n")
+            (append (cat "\"" (tackon #home "mk3-extract") "\" >T:mk3-dest.log ASKDEST \"" #home "\"\n")))
+        (set #result (execute "T:mk3-extract.script"))
+        (delete "T:mk3-extract.script" (optional "force"))
+        (if (= #result 5) (abort "No drawer was chosen: nothing was installed."))
+        (if (<> 0 #result) (abort "This drawer cannot be used: it cannot be written to, or it is inside the drawer the Installer runs from. What mk3-extract said is in T:mk3-dest.log."))
+        (set #dest (expandpath "MK3DEST:"))
+        (makeassign "MK3DEST")
+        (if (<> #dest #home)
+            (
+                (set #ini (tackon #dest "MK3.ini"))
+                (set #keep (exists #ini))
+                (if #keep (copyfiles (source #ini) (dest "T:") (newname "MK3.ini.keep")))
+                (working (cat "Copying the game to " #dest))
+                (copyfiles (source #home) (dest #dest) (all))
+                (if #keep
+                    (
+                        (copyfiles (source "T:MK3.ini.keep") (dest #dest) (newname "MK3.ini"))
+                        (delete "T:MK3.ini.keep")
+                    ))
+                (if (and (= (fileonly #dest) "MortalKombat3") (exists (cat #home ".info")) (not (exists (cat #dest ".info"))))
+                    (copyfiles (source (cat #home ".info")) (dest (pathonly #dest)) (newname "MortalKombat3.info")))
+                (set #home #dest)
+                (set @default-dest #home)
+            ))
+    ))
 
 (message
     "Mortal Kombat 3 reads its graphics, sounds and tables from the Mortal Kombat 3 PC CD "
@@ -49,7 +95,7 @@
     "is either played from the disc (CD audio on in Konfig) or read now as WAV, as from an image.\n\n"
     "The data goes into " #home ".")
 
-(set #have_data (exists "MK3W.EXE"))
+(set #have_data (exists (tackon #home "MK3W.EXE")))
 (set #source
     (askchoice
         (prompt (cat "Where should the game's data come from?"
@@ -80,26 +126,18 @@
                     (help "With too little space the copy stops part way.")
                     (default 0)))
                 (abort "Nothing was installed.")))
-        (set #image
-            (askdir
-                (prompt "Choose the drawer with the CD image (its .cue and .bin files).")
-                (help "The drawer that holds the .cue and the .bin files of the Mortal Kombat 3 PC CD image; mk3-extract finds the .cue in it. Only one .cue may be in that drawer.")
-                (default (if (exists "MK3CD:" (noreq)) "MK3CD:" "SYS:"))))
-        (working (cat "Reading the game's data and music from the image (about " #size " MB): this takes some minutes"))
-        (if (<> 0 (P_Extract (cat "\"" #image "\"" (if (= #music 1) " IMA4" ""))))
+        ; mk3-extract asks for the image itself (ASK): the Installer's requesters cut long names.
+        (working (cat "Choose the CD image (its .cue file, or its drawer) in the file requester. "
+                      "Then the game's data and music are read (about " #size " MB): this takes some minutes"))
+        (set #result (P_Extract "ASK" (if (= #music 1) " IMA4" "")))
+        (if (= #result 5) (abort "No CD image was chosen: nothing was installed."))
+        (if (<> 0 #result)
             (abort (cat "mk3-extract could not read this image: is it the Mortal Kombat 3 PC CD (USA, Windows 95), and is there space enough? What it said is in " (tackon #home "mk3-extract.log") ".")))
         (set #have_data 1)
     ))
 
 (if (= #source 1)
     (
-        (set #src
-            (askdir
-                (prompt "Where is the disc? Choose its root (or the folder) with MK3W.EXE and the drawers ATTRACT ... VS.")
-                (help "The PC CD in a drive shows as a volume (e.g. MK3: or CD0:).")
-                (default (if (exists "MK3:" (noreq)) "MK3:" "CD0:"))))
-        (if (not (exists (tackon #src "MK3W.EXE")))
-            (abort (cat "There is no MK3W.EXE in " #src ". Choose the root of the Mortal Kombat 3 PC CD.")))
         (set #music
             (askchoice
                 (prompt "Where should the music come from?")
@@ -119,9 +157,12 @@
                             (help "With too little space the copy stops part way.")
                             (default 0)))
                         (abort "Nothing was installed.")))))
-        (working (if (= #music 0) "Copying the game's data from the disc (about 65 MB)"
-                     "Copying the game's data and reading the music from the disc: this takes some minutes"))
-        (if (<> 0 (P_Extract (cat "\"" #src "\"" (if (= #music 1) " WAV" (if (= #music 2) " IMA4" "")))))
+        (working (cat "Choose the disc (e.g. MK3: or CD0:), or the drawer with its files (MK3W.EXE, ATTRACT ... VS), in the file requester. "
+                      (if (= #music 0) "Then the game's data is copied (about 65 MB)"
+                          "Then the game's data and the music are read: this takes some minutes")))
+        (set #result (P_Extract "ASKDISC" (if (= #music 1) " WAV" (if (= #music 2) " IMA4" ""))))
+        (if (= #result 5) (abort "No disc was chosen: nothing was installed."))
+        (if (<> 0 #result)
             (abort (cat "mk3-extract could not read the disc: is it the Mortal Kombat 3 PC CD (USA, Windows 95), and is there space enough? What it said is in " (tackon #home "mk3-extract.log") ".")))
         (set #have_data 1)
         (if (= #music 0)
@@ -138,15 +179,15 @@
 ; from the player's own Mortal Kombat II arcade ROM set, MAME "mk2" rev L3.1.
 ; mk2-extract stays in the drawer: Konfig's Addons tab runs it too.
 (set #mk2 0)
-(if (exists "mk2-extract")
+(if (exists (tackon #home "mk2-extract"))
     (
         (set #mk2
             (askbool
                 (prompt (cat "Also install the MK2 extras (the arenas Kombat Tomb, Portal and The Pit II, "
                              "Classic Sub-Zero and MK2 Jax) from your own Mortal Kombat II arcade ROM set?"
-                             (if (exists "mk2/data/TOMB.BDD") " (They are installed already.)" "")))
+                             (if (exists (tackon #home "mk2/data/TOMB.BDD")) " (They are installed already.)" "")))
                 (help "They are read from the MAME ROM set mk2 (Mortal Kombat II, rev L3.1): the file mk2.zip, or a drawer with its ROM files. About 2 MB are written into the drawers mk2 and arcade.")
-                (default (if (exists "mk2/data/TOMB.BDD") 0 1))))
+                (default (if (exists (tackon #home "mk2/data/TOMB.BDD")) 0 1))))
         (if #mk2
             (
                 (set #zip

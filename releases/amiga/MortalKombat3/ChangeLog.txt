@@ -1,6 +1,15 @@
 Mortal Kombat 3 Amiga ChangeLog
 
 2026-12-28
+v1.0.3
+- Install-MK3: choosing IMA4 music with a CD image, or WAV or IMA4 music with the disc, no longer stops with mk3-extract's usage text in the log
+- Install-MK3: image files and drawers with names longer than 30 characters can be chosen (its own file requester)
+- Install-MK3 asks where to install: in its own drawer, or in another one, where the game is copied first (an existing MK3.ini there is kept)
+- Install-MK3 also asks its questions when the Installer is set to Novice User
+- Konfig, Test tab: the MK2 arenas and fighters are listed only when the MK2 extras are installed
+- Konfig, Update tab: long lines of the ChangeLog are wrapped
+
+2026-12-28
 v1.0.2.1
 - Hotfix for PiStorm/Emu68: ECS/OCS in EHB and HAM7 no longer freezes at the start of a round ("FIGHT!")
 - Kabal's whirl spins again (one of its three pictures was skipped)
